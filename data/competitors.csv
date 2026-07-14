@@ -1,0 +1,28 @@
+name,domain,threat,keywords_bid,funding_stage,total_raised_m,last_amount_raised,last_round_date,lead_investors,valuation,source_url,last_verified
+Resolve.ai,,High,"AI SRE, AI SRE Platform, on-call automation AI",Series A,200.0,$40M,2026-04-16,"DST Global, Salesforce Ventures",,https://www.crunchbase.com/organization/resolve-ai,2026-07-14
+Rootly,,High,"incident.io AI SRE vs, AI incident management, Reduce MTTR",Series A,15.2,$12M,2023-08-10,Renegade Partners,,https://www.crunchbase.com/organization/rootly,2026-07-14
+incident.io,,High,"Autonomous incident response, AI incident management",Series B,96.2,$62M,2025-04-10,Insight Partners,,https://www.crunchbase.com/organization/incident-io,2026-07-14
+PagerDuty,,High,"Runbook automation, incident.io AI SRE vs, incident.io alternative",Post-IPO Debt,523.6,350M,2023-10-10,,,https://www.crunchbase.com/organization/pagerduty,2026-07-14
+Datadog,,High,"Root cause analysis ai free, root cause ai agent",Post-IPO Debt,,870M,2024-12-09,,,https://www.crunchbase.com/organization/datadog,2026-07-14
+Cleric,,High,,Seed,9.8,5.5M,2024-12-09,Vertex Ventures US,,https://www.crunchbase.com/organization/cleric-73c7,2026-07-14
+Causely,,High,,Seed,13.3,10.8M,2023-06-29,645 Ventures,,https://www.crunchbase.com/organization/causely-509c,2026-07-14
+Traversal,,High,"Reduce MTTR, AI SRE, Cleric AI vs",Venture,53.0,5M,2026-03-04,Amex Ventures,,https://www.crunchbase.com/organization/traversal,2026-07-14
+Firehydrant,,High,"AI SRE Platform, Runbook automation",Series B,32.5,23M,2021-08-10,Harmony Partners,,,
+Komodot,,High,Resolve.ai alternative,Series B,67.0,42M,2022-03-12,Tiger Global Management,,https://www.crunchbase.com/organization/komodor,2026-07-14
+Dynatrace,,Moderate,,Post-IPO Equity,21.9,,2026-04-28,Starboard Value,,https://www.crunchbase.com/organization/dynatrace-software,2026-07-14
+Bigpanda,,Moderate,,Series E,312.5,20M,2022-08-17,"UBS, Wells Fargo Strategic Capital",,https://www.crunchbase.com/organization/bigpanda,2026-07-14
+ServiceNow,,Moderate,,Post-IPO Debt,4100.0,4B,2026-04-17,,,https://www.crunchbase.com/organization/service-now-com,2026-07-14
+Splunk,,Moderate,,Post-IPO Equity,2400.0,,2022-03-04,Starboard Value,,https://www.crunchbase.com/organization/splunk,2026-07-14
+Exaforce,,Moderate,,Series B,201.0,125M,2026-05-12,,,https://www.crunchbase.com/organization/exaforce,2026-07-14
+Circoos,,Moderate,"AI SRE Platform, AI root cause analysis, Cleric AI vs",Seed Round,21.0,21M,2025-06-03,Energy Impact Partners,,https://www.crunchbase.com/organization/ciroos,2026-07-14
+Herald,,Moderate,"AI SRE Platform, AI root cause analysis",Series A,20.0,12M,2024-10-16,"Lightspeed Venture Partners, Brewer Lane Ventures",,https://www.heraldai.com/blog/herald-raises-12-million-to-revolutionize-insurance-connectivity-with-ai-powered-solutions,2026-07-14
+Metoro.io,,Moderate,AI incident management,Pre Seed Round,1.2,1.2M,2023-09-06,Y Combinator,,https://www.crunchbase.com/organization/metoro#company_funding,2026-07-14
+UptimeAI,,Moderate,AI root cause analysis,Venture Round,19.0,,,Bricks Fund Tokyo,,,
+RUnWhen,,Moderate,,,,,,,,,
+Anyshift.io,,Moderate,,,,,,,,,
+LogicMonitor,,Moderate,,Debt Financing,942.9,,2024-11-20,Logic Monitor,,https://www.crunchbase.com/organization/logicmonitor#company_funding,2026-07-14
+CrowdStrike,,Low,AI incident management,,,,,,,,
+Rapid7,,Low,Autonomous incident response,Post-IPO Equity,350.5,,2024-06-26,,,https://www.crunchbase.com/organization/rapid7,2026-07-14
+Gravitee.io,,Low,AIOps Platform,Series C,101.0,60M,2025-05-20,Sixth Street,,https://www.crunchbase.com/organization/gravitee-io,2026-07-14
+Linear,,Low,Autonomous incident response,,,,,,,,
+MaintainX,,Low,Reduce MTTR,,,,,,,,
