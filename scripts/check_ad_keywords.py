@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""
+Checks SerpApi's Google Search results for a list of keywords, in a list of
+locations, and reports which companies are running paid/sponsored ads on
+each one. Flags when the set of advertisers differs by location.
+
+Uses only the Python standard library (urllib, json) — no `pip install`
+needed, so this runs the same way on any machine.
+
+Requires the SERPAPI_KEY environment variable to be set. Never hardcode the
+key in this file or in ads-keywords.json — it's a secret and must stay out
+of git. See README.md for how to set it.
+
+Usage:
+    python3 scripts/check_ad_keywords.py
+"""
+
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+import urllib.error
+from datetime import date
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG_PATH = os.path.join(REPO_ROOT, "ads-keywords.json")
+RAW_DIR = os.path.join(REPO_ROOT, "data", "ads-intelligence", "raw")
+SUMMARY_DIR = os.path.join(REPO_ROOT, "data", "ads-intelligence")
+DOTENV_PATH = os.path.join(REPO_ROOT, ".env")
+
+SERPAPI_ENDPOINT = "https://serpapi.com/search.json"
+
+
+def load_dotenv():
+    """Tiny stdlib-only .env loader — no python-dotenv dependency needed.
+    Reads KEY=VALUE lines from .env (if it exists) into os.environ, without
+    overwriting anything already set in the real environment."""
+    if not os.path.exists(DOTENV_PATH):
+        return
+    with open(DOTENV_PATH) as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            os.environ.setdefault(key, value)
+
+
+def load_config():
+    with open(CONFIG_PATH) as f:
+        return json.load(f)
+
+
+def fetch_ads(api_key, keyword, location):
+    """Calls SerpApi for one keyword+location, returns the list of ad
+    entries found (empty list if none, None on error)."""
+    params = {
+        "engine": "google",
+        "q": keyword,
+        "location": location["serpapi_location"],
+        "gl": location["gl"],
+        "hl": "en",
+        "api_key": api_key,
+    }
+    url = SERPAPI_ENDPOINT + "?" + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        print(f"  ! HTTP error for '{keyword}' / {location['name']}: {e.code} {body[:200]}")
+        return None
+    except Exception as e:
+        print(f"  ! Error for '{keyword}' / {location['name']}: {e}")
+        return None
+
+    if "error" in data:
+        print(f"  ! SerpApi error for '{keyword}' / {location['name']}: {data['error']}")
+        return None
+
+    ads = data.get("ads", [])
+    cleaned = []
+    for ad in ads:
+        cleaned.append({
+            "position": ad.get("position"),
+            "title": ad.get("title"),
+            "advertiser": ad.get("source") or ad.get("displayed_link") or ad.get("title"),
+            "displayed_link": ad.get("displayed_link"),
+            "link": ad.get("link"),
+        })
+    return cleaned
+
+
+def main():
+    load_dotenv()
+    api_key = os.environ.get("SERPAPI_KEY")
+    if not api_key:
+        print("ERROR: SERPAPI_KEY environment variable is not set.")
+        print("See README.md for how to get a free key from serpapi.com and set it.")
+        sys.exit(1)
+
+    config = load_config()
+    keywords = config["keywords"]
+    locations = config["locations"]
+
+    today = date.today().isoformat()
+    os.makedirs(RAW_DIR, exist_ok=True)
+    os.makedirs(SUMMARY_DIR, exist_ok=True)
+
+    results = {}  # keyword -> location name -> [ads]
+    total_calls = len(keywords) * len(locations)
+    call_num = 0
+
+    for keyword in keywords:
+        results[keyword] = {}
+        for location in locations:
+            call_num += 1
+            print(f"[{call_num}/{total_calls}] Searching '{keyword}' in {location['name']}...")
+            ads = fetch_ads(api_key, keyword, location)
+            results[keyword][location["name"]] = ads if ads is not None else []
+            time.sleep(1)  # be polite to the API / avoid rate limits
+
+    raw_path = os.path.join(RAW_DIR, f"{today}.json")
+    with open(raw_path, "w") as f:
+        json.dump(results, f, indent=2)
+    print(f"\nRaw results saved to {raw_path}")
+
+    summary_path = os.path.join(SUMMARY_DIR, f"{today}.md")
+    write_summary(summary_path, today, results, [l["name"] for l in locations])
+    print(f"Summary written to {summary_path}")
+
+
+def write_summary(path, today, results, location_names):
+    lines = []
+    lines.append(f"# Paid Search & Ad Sponsorship Check — {today}\n")
+    lines.append(
+        "Which companies are running sponsored/paid ads on each tracked "
+        "keyword, by location. Generated by `scripts/check_ad_keywords.py` "
+        "via SerpApi.\n"
+    )
+
+    for keyword, by_location in results.items():
+        lines.append(f"## \"{keyword}\"\n")
+
+        advertiser_sets = {}
+        for loc_name in location_names:
+            ads = by_location.get(loc_name, [])
+            advertisers = [a["advertiser"] for a in ads if a.get("advertiser")]
+            advertiser_sets[loc_name] = advertisers
+            if advertisers:
+                lines.append(f"- **{loc_name}:** " + ", ".join(advertisers))
+            else:
+                lines.append(f"- **{loc_name}:** no sponsored ads found")
+
+        # Flag differences across locations
+        unique_sets = {loc: set(advs) for loc, advs in advertiser_sets.items()}
+        all_same = len(set(frozenset(s) for s in unique_sets.values())) <= 1
+        if not all_same:
+            lines.append(
+                "\n  **Note: sponsors differ by location for this keyword.**"
+            )
+        lines.append("")  # blank line between sections
+
+    with open(path, "w") as f:
+        f.write("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

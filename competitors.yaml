@@ -1,0 +1,43 @@
+# Competitor tracking list for Sherlocks.ai
+# Edit this file to add/remove/re-tier competitors. Tier determines research
+# depth and update frequency in CLAUDE.md.
+#
+# tier-1 = closest AI-native rivals -> full research every weekly run
+# tier-2 = large incumbent platforms -> lighter check every weekly run,
+#          deep refresh monthly (they move slower)
+# tier-3 = adjacent/different category -> relevance unconfirmed, watch only
+
+tier_1_ai_native_rivals:
+  - Resolve.ai
+  - Rootly
+  - incident.io
+  - Cleric
+  - Causely
+  - Traversal
+  - FireHydrant
+  - Komodor
+  - Exaforce
+  - Circoos
+  - Herald
+  - Metoro.io
+  - UptimeAI
+  - RunWhen
+  - Anyshift.io
+
+tier_2_incumbent_platforms:
+  - PagerDuty
+  - Datadog
+  - Dynatrace
+  - BigPanda
+  - ServiceNow
+  - Splunk
+  - LogicMonitor
+  - CrowdStrike
+  - Rapid7
+  - Gravitee.io
+
+tier_3_adjacent_watch:
+  - Linear
+  - MaintainX
+  - Forethought
+  - Sierra

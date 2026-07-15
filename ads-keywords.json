@@ -1,0 +1,23 @@
+{
+  "_comment": "Keywords and locations for the paid-search sponsorship check (scripts/check_ad_keywords.py). Edit freely — add/remove keywords or locations here, no code changes needed.",
+  "keywords": [
+    "AI SRE",
+    "AI incident management",
+    "AIOps platform",
+    "root cause analysis software",
+    "on-call software",
+    "incident response platform",
+    "PagerDuty alternative",
+    "Datadog alternative",
+    "incident.io alternative",
+    "Resolve.ai alternative",
+    "best AI SRE tool",
+    "reduce MTTR",
+    "autonomous incident response"
+  ],
+  "locations": [
+    { "name": "India", "serpapi_location": "India", "gl": "in" },
+    { "name": "San Francisco", "serpapi_location": "San Francisco, California, United States", "gl": "us" },
+    { "name": "New York", "serpapi_location": "New York, New York, United States", "gl": "us" }
+  ]
+}
